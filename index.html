@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12233d">
+<title>BE-CENTER | Business Center</title>
+<link rel="stylesheet" href="style.css">
+<link id="skinStylesheet" rel="stylesheet" href="standard-skins/ivory-white.css">
+</head>
+<body data-theme="light" data-skin="ivory-white">
+<div class="app">
+  <aside class="sidebar">
+    <div class="control-cluster" aria-label="Hauptnavigation">
+      <div class="quick-nav">
+        <button class="quick-button active" data-module="dashboard"><span class="quick-label" data-i18n="overview">Übersicht</span><span class="button-pencil" data-label-edit="dashboard" title="Buttontext bearbeiten">✎</span></button>
+        <button class="quick-button" data-module="crm"><span class="quick-label">CRM</span><span class="button-pencil" data-label-edit="crm" title="Buttontext bearbeiten">✎</span></button>
+        <button class="quick-button" data-module="erp"><span class="quick-label">ERP</span><span class="button-pencil" data-label-edit="erp" title="Buttontext bearbeiten">✎</span></button>
+        <button class="quick-button" data-module="scm"><span class="quick-label">SCM</span><span class="button-pencil" data-label-edit="scm" title="Buttontext bearbeiten">✎</span></button>
+      </div>
+      <button class="gear-button" id="settingsButton" aria-label="Einstellungen" title="Einstellungen">⚙</button>
+    </div>
+    <section class="panel zoom-panel" aria-label="Globaler Zoom">
+      <div class="zoom-copy"><strong data-i18n="zoom">Zoom</strong><span><b id="zoomValue">60%</b> · <span id="fontValue">Arial 21,1 px</span></span></div>
+      <input id="zoomSlider" type="range" min="1" max="100" value="60" aria-label="Zoom">
+      <div class="zoom-ends"><span>1% · Arial 8 px</span><span>100% · Arial 30 px</span></div>
+    </section>
+    <section class="side-card overview-card">
+      <h2 data-i18n="myOverview">Meine Übersicht</h2>
+      <div class="stats-heading" data-i18n="statistics">Statistiken</div>
+      <p class="stats-caption" data-i18n="statsCaption">Calls, Leads, Opportunities · wöchentlich / monatlich</p>
+      <div class="stats-row">
+        <div><strong id="leadCount">0</strong><span data-i18n="leads">Leads</span></div>
+        <div><strong id="callCount">0</strong><span data-i18n="calls">Anrufe</span></div>
+        <div><strong id="oppCount">0</strong><span data-i18n="opportunities">Chancen</span></div>
+      </div>
+    </section>
+    <section class="side-card">
+      <div class="side-title"><h2 data-i18n="calls">ANRUFE</h2></div>
+      <div class="area-wrap"><textarea id="calls" data-store="calls" disabled aria-label="Calls"></textarea><button class="pencil" data-edit="calls" aria-label="Anrufe bearbeiten">✎</button></div>
+    </section>
+    <section class="side-card">
+      <div class="side-title"><h2 data-i18n="opportunities">OPPORTUNITIES</h2></div>
+      <div class="area-wrap"><textarea id="sideOpportunities" data-store="sideOpportunities" disabled aria-label="Opportunities"></textarea><button class="pencil" data-edit="sideOpportunities" aria-label="Opportunities bearbeiten">✎</button></div>
+    </section>
+    <section class="side-card">
+      <div class="side-title"><h2 data-i18n="otherDetails">WEITERE DETAILS</h2></div>
+      <div class="area-wrap"><textarea id="otherDetails" data-store="otherDetails" disabled aria-label="Other details"></textarea><button class="pencil" data-edit="otherDetails" aria-label="Details bearbeiten">✎</button></div>
+    </section>
+    <div class="sidebar-bottom"><span class="status-dot"></span><span data-i18n="localPrototype">Lokaler Prototyp</span></div>
+  </aside>
+  <main class="main">
+    <div class="flowbar"><div class="flowtrack" id="flowText" data-i18n="flowLine">BE-CENTER · KUNDENMANAGEMENT · RESSOURCENPLANUNG · LIEFERKETTENMANAGEMENT · ALLES AN EINEM ORT ·</div></div>
+
+    <header class="topbar">
+      <div><p class="eyebrow">BE-CENTER / <span id="moduleLabel">WORKSPACE</span></p><h1 id="pageTitle" data-i18n="leadWorkspace">Lead-Arbeitsbereich</h1></div>
+      <div class="top-actions">
+        <label class="language-picker" title="Language"><span>🌐</span><select id="languageSelect" aria-label="Sprache">
+          <option value="de">🇩🇪 Deutsch</option><option value="en" selected>🇬🇧 English</option><option value="pl">🇵🇱 Polski</option><option value="es">🇪🇸 Español</option><option value="fr">🇫🇷 Français</option><option value="it">🇮🇹 Italiano</option>
+        </select></label>
+        <button class="primary-button" id="newLead">＋ <span data-i18n="newLead">Neuer Lead</span></button>
+      </div>
+    </header>
+
+    <section class="welcome-strip">
+      <div><span class="welcome-icon">✦</span><div><strong data-i18n="welcome">Willkommen bei BE-CENTER</strong><p data-i18n="welcomeText">Deine zentrale Arbeitsoberfläche für Kunden, Prozesse und Warenströme.</p></div></div>
+      <span class="plan-pill">FREEMIUM</span>
+    </section>
+
+    <section class="panel lead-panel">
+      <div class="panel-heading"><div><p class="eyebrow" data-i18n="customerRecord">CUSTOMER RECORD</p><h2 data-i18n="leadDetails">Lead-Details</h2></div><span class="record-chip" id="recordChip">LEAD · BC-0001</span></div>
+      <div class="fields-grid">
+        <div class="field-column">
+          <div class="field-row"><label for="leadId">Lead ID:</label><div class="input-wrap"><input id="leadId" data-store="leadId" value="BC-0001" disabled><button class="pencil field-pencil" data-edit="leadId" aria-label="Lead ID bearbeiten">✎</button></div></div>
+          <div class="field-row"><label for="firstName" data-i18n="firstName">Vorname:</label><div class="input-wrap"><input id="firstName" data-store="firstName" disabled><button class="pencil field-pencil" data-edit="firstName" aria-label="Vorname bearbeiten">✎</button></div></div>
+          <div class="field-row"><label for="lastName" data-i18n="lastName">Nachname:</label><div class="input-wrap"><input id="lastName" data-store="lastName" disabled><button class="pencil field-pencil" data-edit="lastName" aria-label="Nachname bearbeiten">✎</button></div></div>
+          <div class="field-row"><label for="jobTitle" data-i18n="jobTitle">Position:</label><div class="input-wrap"><input id="jobTitle" data-store="jobTitle" disabled><button class="pencil field-pencil" data-edit="jobTitle" aria-label="Position bearbeiten">✎</button></div></div>
+          <div class="field-row"><label for="businessPhone" data-i18n="businessPhone">Telefon geschäftlich:</label><div class="input-wrap"><input id="businessPhone" data-store="businessPhone" type="tel" disabled><button class="pencil field-pencil" data-edit="businessPhone" aria-label="Telefon bearbeiten">✎</button></div></div>
+          <div class="field-row"><label for="mobilePhone" data-i18n="mobilePhone">Mobiltelefon:</label><div class="input-wrap"><input id="mobilePhone" data-store="mobilePhone" type="tel" disabled><button class="pencil field-pencil" data-edit="mobilePhone" aria-label="Mobiltelefon bearbeiten">✎</button></div></div>
+          <div class="field-row"><label for="businessEmail" data-i18n="businessEmail">E-Mail (geschäftlich):</label><div class="input-wrap"><input id="businessEmail" data-store="businessEmail" type="email" disabled><button class="pencil field-pencil" data-edit="businessEmail" aria-label="E-Mail bearbeiten">✎</button></div></div>
+          <div class="field-row"><label for="altEmail" data-i18n="altEmail">E-Mail (alternativ):</label><div class="input-wrap"><input id="altEmail" data-store="altEmail" type="email" disabled><button class="pencil field-pencil" data-edit="altEmail" aria-label="Alternative E-Mail bearbeiten">✎</button></div></div>
+          <div class="field-row"><label for="company" data-i18n="company">Unternehmen:</label><div class="input-wrap"><input id="company" data-store="company" disabled><button class="pencil field-pencil" data-edit="company" aria-label="Unternehmen bearbeiten">✎</button></div></div>
+        </div>
+        <div class="field-column">
+          <div class="field-row"><label for="street" data-i18n="street">Straße, Hausnummer, Wohnungsnummer:</label><div class="input-wrap"><input id="street" data-store="street" disabled><button class="pencil field-pencil" data-edit="street" aria-label="Adresse bearbeiten">✎</button></div></div>
+          <div class="field-row"><label for="town" data-i18n="town">Postleitzahl, Ort:</label><div class="input-wrap"><input id="town" data-store="town" disabled><button class="pencil field-pencil" data-edit="town" aria-label="Ort bearbeiten">✎</button></div></div>
+          <div class="field-row"><label for="account" data-i18n="account">Kundenkonto:</label><div class="input-wrap"><input id="account" data-store="account" disabled><button class="pencil field-pencil" data-edit="account" aria-label="Kundenkonto bearbeiten">✎</button></div></div>
+          <div class="field-row"><label for="project" data-i18n="project">Projekt (Thema):</label><div class="input-wrap"><input id="project" data-store="project" disabled><button class="pencil field-pencil" data-edit="project" aria-label="Projekt bearbeiten">✎</button></div></div>
+          <div class="field-row"><label for="subproject" data-i18n="subproject">Unterprojekt:</label><div class="input-wrap"><input id="subproject" data-store="subproject" disabled><button class="pencil field-pencil" data-edit="subproject" aria-label="Unterprojekt bearbeiten">✎</button></div></div>
+          <div class="field-row"><label for="companyWebsite" data-i18n="companyWebsite">Unternehmenswebsite:</label><div class="input-wrap"><input id="companyWebsite" data-store="companyWebsite" disabled><button class="pencil field-pencil" data-edit="companyWebsite" aria-label="Website bearbeiten">✎</button></div></div>
+          <div class="field-row"><label for="socialWebsite" data-i18n="socialWebsite">Website / soziale Medien:</label><div class="input-wrap"><input id="socialWebsite" data-store="socialWebsite" disabled><button class="pencil field-pencil" data-edit="socialWebsite" aria-label="Social Media bearbeiten">✎</button></div></div>
+          <div class="field-row"><label for="linkedin">LinkedIn:</label><div class="input-wrap"><input id="linkedin" data-store="linkedin" disabled><button class="pencil field-pencil" data-edit="linkedin" aria-label="LinkedIn bearbeiten">✎</button></div></div>
+          <div class="field-row stacked"><label for="github">GitHub (OpenCommit, Gogs, Gitea, Gitoro):</label><div class="input-wrap"><input id="github" data-store="github" disabled><button class="pencil field-pencil" data-edit="github" aria-label="GitHub bearbeiten">✎</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel notes-panel">
+      <div class="note-block"><label for="leadComment" data-i18n="leadComment">Leads (wichtiger Kommentar):</label><div class="area-wrap large"><textarea id="leadComment" data-store="leadComment" disabled></textarea><button class="pencil" data-edit="leadComment" aria-label="Kommentar bearbeiten">✎</button></div></div>
+      <div class="note-block"><label for="opportunities" data-i18n="opportunities">Opportunities:</label><div class="area-wrap opportunity-area"><textarea id="opportunities" data-store="opportunities" disabled></textarea><button class="pencil" data-edit="opportunities" aria-label="Chancen bearbeiten">✎</button></div></div>
+    </section>
+    <footer class="footer"><div>© 2026&nbsp; Robert Kroll <span class="footer-sep">·</span> version: 0.1</div><a href="https://www.linkedin.com/in/robert-kroll-41583727b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>
+  </main>
+</div>
+
+<dialog id="settingsDialog" class="settings-dialog">
+  <div class="dialog-header"><div><p class="eyebrow">BE-CENTER</p><h2 data-i18n="settings">Einstellungen</h2></div><button class="close-button" id="closeSettings" aria-label="Schließen">×</button></div>
+  <div class="settings-content">
+    <section class="setting-section"><h3 data-i18n="appearance">Darstellung</h3>
+      <div class="theme-switch"><button class="theme-choice selected" data-theme-choice="light">☀ <span data-i18n="lightMode">Light-Mode</span></button><button class="theme-choice" data-theme-choice="dark">☾ <span data-i18n="darkMode">Dark-Mode</span></button></div>
+    </section>
+    <section class="setting-section"><h3 data-i18n="skins">Skins</h3>
+      <div class="skin-tabs"><button class="skin-tab active" data-skin-tab="standard" data-i18n="standardSkins">Standard Skins (Free)</button><button class="skin-tab" data-skin-tab="premium" data-i18n="premiumSkins">Premium Skins (Paid)</button></div>
+      <div id="skinList" class="skin-list"></div>
+      <p class="skin-note" data-i18n="premiumNote">Premium-Skins sind in diesem Freemium-Prototyp als gesperrte Vorschau sichtbar. Eine echte Zahlung/Freischaltung benötigt einen Zahlungsanbieter und Serverprüfung.</p>
+    </section>
+    <section class="setting-section"><h3 data-i18n="preferences">Sprache & Zoom</h3>
+      <label class="dialog-select"><span data-i18n="language">Sprache</span><select id="dialogLanguage"><option value="de">🇩🇪 Deutsch</option><option value="en" selected>🇬🇧 English</option><option value="pl">🇵🇱 Polski</option><option value="es">🇪🇸 Español</option><option value="fr">🇫🇷 Français</option><option value="it">🇮🇹 Italiano</option></select></label>
+    </section>
+    <section class="setting-section"><h3 data-i18n="dataTools">Datensicherung</h3><div class="data-actions"><button class="secondary-button" id="exportButton" data-i18n="export">Datensatz exportieren</button><button class="secondary-button" id="importButton" data-i18n="import">Datensatz importieren</button><input id="importFile" type="file" accept="application/json" hidden></div></section>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
